@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Everview – Brighten your day with wallpapers that you actually want</title>
+<meta name="description" content="Everview is a free Mac menu bar app. Describe a view and it keeps your wallpaper fresh with matching photos, on your schedule.">
+<meta property="og:title" content="Everview">
+<meta property="og:description" content="Brighten your day with wallpapers that you actually want.">
+<meta property="og:image" content="assets/app-icon-512.png">
+<meta name="theme-color" content="#F6F5F2">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/app-icon-256.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+
+<!-- 1. Hero: scroll to watch the sun rise -->
+<header id="hero" class="hero">
+  <div class="hero-stage">
+    <nav class="hero-nav" aria-label="Page">
+      <a href="#try">Skip to demo</a>
+      <a href="#download" class="strong">Download</a>
+    </nav>
+
+    <svg class="hero-sun" viewBox="0 0 500 100" role="img" aria-label="The sun rising over the horizon">
+      <circle id="sunGlow" cx="250" cy="90" r="72" fill="#E9C9A0" opacity="0"></circle>
+      <circle id="sunCore" cx="250" cy="90" r="26" fill="#E9C9A0"></circle>
+      <rect id="sunMask" x="-400" y="60" width="1300" height="160" fill="#2A2A2C"></rect>
+      <path id="sunRays" d="M250 22.9L250 22.9" stroke="#3C3C3E" stroke-width="8.5" stroke-linecap="round" fill="none" opacity="0"></path>
+      <line id="horizon" x1="10" y1="60" x2="490" y2="60" stroke="#8C8A85" stroke-width="1.2" stroke-linecap="round"></line>
+    </svg>
+
+    <h1 id="heroWord" class="hero-word" aria-label="everview">ever<span class="accent">vıew</span></h1>
+    <p id="heroTagline" class="hero-tagline">Brighten your day with wallpapers that you actually want.</p>
+
+    <div id="heroHint" class="hero-hint" aria-hidden="true">
+      <span>Scroll to watch the sun rise</span>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"></path></svg>
+    </div>
+  </div>
+</header>
+
+<main>
+
+<!-- 2. Try it: describe a view -->
+<section id="try" class="try">
+  <div id="tryScene" class="scene" aria-hidden="true"></div>
+  <div class="try-card">
+    <h2>Describe a view.</h2>
+    <p class="muted">This is your wallpaper right now. Tell Everview what you'd rather see.</p>
+    <form id="tryForm" class="try-form">
+      <label for="evDesc" class="visually-hidden">Describe your wallpaper</label>
+      <input id="evDesc" type="text" placeholder="misty mountain lakes at dawn" autocomplete="off">
+      <button type="submit" class="icon-button" aria-label="Find photos">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F6F5F2" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"></path><path d="M13 6l6 6-6 6"></path></svg>
+      </button>
+    </form>
+    <div id="tryChips" class="chips"></div>
+    <div id="tryFinding" class="finding" hidden>
+      <span class="finding-label">Finding…</span>
+      <div class="progress" role="progressbar" aria-label="Finding photos"><div class="progress-bar"></div></div>
+    </div>
+    <p id="tryShown" class="try-shown muted" aria-live="polite"></p>
+  </div>
+  <span id="tryBadge" class="badge" hidden></span>
+</section>
+
+<!-- 3. Every hour -->
+<section class="rotate">
+  <h2 class="section-title">Now imagine that, every <span id="intervalWord">hour</span>.</h2>
+  <div class="screen">
+    <div id="slides"></div>
+    <div class="screen-menubar">
+      <img src="assets/mark-mono.svg" width="16" height="16" alt="Everview in the menu bar">
+    </div>
+  </div>
+  <div id="intervals" class="intervals" role="group" aria-label="Change interval"></div>
+  <p class="muted">It changes on its own. Pause anytime from the menu bar.</p>
+</section>
+
+<!-- 4. Lock screen -->
+<section id="lockscreen" class="lock">
+  <h2 class="section-title">Even better, a lock screen of its own.</h2>
+  <p class="lock-sub">One description for your desktop, another for your lock screen.</p>
+  <div class="lock-grid">
+    <div class="lock-col">
+      <div class="mini-screen">
+        <div id="deskSlides"></div>
+        <div class="mini-menubar">
+          <div class="mini-menus"><span class="strong">Finder</span><span>File</span><span>Edit</span><span>View</span><span>Go</span></div>
+          <div class="mini-status"><img src="assets/mark-mono.svg" width="12" height="12" alt=""><span>Thu 21 May&nbsp;&nbsp;7:34</span></div>
+        </div>
+        <div class="mini-dock" aria-hidden="true"><img src="assets/dock/finder.png" alt=""><img src="assets/dock/safari.png" alt=""><img src="assets/dock/mail.png" alt=""><img src="assets/dock/messages.png" alt=""><img src="assets/dock/photos.png" alt=""><img src="assets/dock/music.png" alt=""><img src="assets/dock/calendar.png" alt=""><img src="assets/dock/notes.png" alt=""><img src="assets/dock/everview.png" alt=""></div>
+      </div>
+      <div class="lock-caption">
+        <span class="lock-label">Desktop</span>
+        <span class="lock-typed"><span id="deskTyped">misty mountain lakes at dawn</span><span id="deskCaret" class="caret" aria-hidden="true" hidden>|</span></span>
+      </div>
+    </div>
+    <div class="lock-col">
+      <div class="mini-screen">
+        <div id="lockSlides"></div>
+        <div class="lock-dim"></div>
+        <div class="lock-clock"><span class="lock-date">Thursday 21 May</span><span class="lock-time">7:34</span></div>
+        <div class="lock-login" aria-hidden="true">
+          <span class="lock-avatar"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#3C3C3E" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="9" r="4"></circle><path d="M5 20a7 7 0 0 1 14 0"></path></svg></span>
+          <span class="lock-password">Enter Password</span>
+        </div>
+      </div>
+      <div class="lock-caption">
+        <span class="lock-label">Lock screen</span>
+        <span class="lock-typed"><span id="lockTyped">lone tree on a green hill</span><span id="lockCaret" class="caret" aria-hidden="true" hidden>|</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. Download -->
+<section id="download" class="download">
+  <img src="assets/mark.svg" width="64" height="64" alt="">
+  <h2 class="section-title">Get Everview.</h2>
+  <p class="download-sub">Free, no sign-up.</p>
+  <a id="downloadButton" class="button button-primary" href="#download">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+    <span id="downloadLabel">Download for Mac</span>
+  </a>
+  <span id="downloadMeta" class="small muted"></span>
+  <span id="windowsNote" class="small muted"></span>
+  <ol class="steps">
+    <li class="step"><span class="step-num">1</span><span class="step-title">Open the download</span><span class="muted">Double-click Everview.dmg.</span></li>
+    <li class="step"><span class="step-num">2</span><span class="step-title">Drag to Applications</span><span class="muted">Drag Everview onto the Applications folder.</span></li>
+    <li class="step"><span class="step-num">3</span><span class="step-title">Open Everview</span><span class="muted">macOS says it can't verify the app. Click <strong>Done</strong>.</span></li>
+    <li class="step"><span class="step-num">4</span><span class="step-title">Allow it once</span><span class="muted">Open System Settings › Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>, then enter your password.</span></li>
+    <li class="step"><span class="step-num">5</span><span class="step-title">Find the sun</span><span class="muted">It lives in your menu bar, top right.</span></li>
+  </ol>
+  <p class="steps-note small muted">Why the warning? Everview isn't signed with a paid Apple developer certificate yet, so macOS asks you to confirm it yourself. You only need to do this once.</p>
+  <a id="emailLink" class="small" href="#">On your phone? Email yourself the link</a>
+</section>
+
+<!-- 6. Coffee -->
+<section id="coffee" class="coffee">
+  <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="#5F6B57" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5z"></path><path d="M16 11h1.5a2.5 2.5 0 0 1 0 5H16"></path><path d="M8 3v3M12 3v3"></path></svg>
+  <h2 class="section-title">Buy the next sunrise.</h2>
+  <p class="coffee-sub muted">Everview is free. Every search costs a little to run. If it brightens your desk, a coffee helps keep it that way.</p>
+  <div id="coffees" class="coffees"></div>
+  <a id="coffeeButton" class="button button-dark" href="#coffee">Buy a coffee</a>
+</section>
+
+<!-- 7. FAQ -->
+<section class="faq">
+  <div class="faq-inner">
+    <h2>Questions</h2>
+    <details>
+      <summary>Do I need an account?</summary>
+      <p>No. There's no sign-up. Download it, describe a view, and you're done.</p>
+    </details>
+    <details>
+      <summary>Why does macOS say it can't verify Everview?</summary>
+      <p>Apple only skips that warning for apps signed with a paid developer certificate, which Everview doesn't have yet. The app is safe to open: after the first warning, go to System Settings › Privacy &amp; Security and click Open Anyway. macOS remembers your choice.</p>
+    </details>
+    <details>
+      <summary>What gets sent online?</summary>
+      <p>Only your description. It goes to Everview's own server, which asks Google's Gemini for a few search ideas and searches Unsplash for matching photos. Nothing else about you or your Mac is sent, and nothing is stored.</p>
+    </details>
+    <details>
+      <summary>Where are photos saved?</summary>
+      <p>In Pictures › Everview. You can change the folder, and how many photos to keep, in Settings.</p>
+    </details>
+    <details>
+      <summary>Can my lock screen change too?</summary>
+      <p>Yes. Turn on Lock screen in the menu bar and give it its own description.</p>
+    </details>
+    <details>
+      <summary>Does it work with more than one display?</summary>
+      <p>Yes. Use the same photo on every display, or a different one on each.</p>
+    </details>
+    <details>
+      <summary>Can I pause on a photo I love?</summary>
+      <p>Yes. Press pause in the menu bar and it stays until you resume.</p>
+    </details>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <div class="footer-brand">
+    <img src="assets/mark.svg" width="22" height="22" alt="">
+    <span class="footer-word" aria-label="everview">ever<span class="accent">vıew</span></span>
+  </div>
+  <span class="small muted footer-credits">Photos on <a href="https://unsplash.com/?utm_source=everview&amp;utm_medium=referral">Unsplash</a> by <span id="photoCredits"></span></span>
+  <div class="footer-links small">
+    <a href="privacy.html">Privacy</a>
+    <a id="contactLink" href="#" hidden>Contact</a>
+  </div>
+</footer>
+
+</body>
+</html>
