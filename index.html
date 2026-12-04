@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Everview – Brighten your day with wallpapers that you actually want</title>
-<meta name="description" content="Everview is a free Mac menu bar app. Describe a view and it keeps your wallpaper fresh with matching photos, on your schedule.">
+<meta name="description" content="Everview is a free app for Mac and Windows. Describe a view and it keeps your wallpaper fresh with matching photos, on your schedule.">
 <meta property="og:title" content="Everview">
 <meta property="og:description" content="Brighten your day with wallpapers that you actually want.">
 <meta property="og:image" content="assets/app-icon-512.png">
@@ -126,20 +126,48 @@
   <img src="assets/mark.svg" width="64" height="64" alt="">
   <h2 class="section-title">Get Everview.</h2>
   <p class="download-sub">Free, no sign-up.</p>
-  <a id="downloadButton" class="button button-primary" href="#download">
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
-    <span id="downloadLabel">Download for Mac</span>
-  </a>
-  <span id="downloadMeta" class="small muted"></span>
-  <span id="windowsNote" class="small muted"></span>
-  <ol class="steps">
-    <li class="step"><span class="step-num">1</span><span class="step-title">Open the download</span><span class="muted">Double-click Everview.dmg.</span></li>
-    <li class="step"><span class="step-num">2</span><span class="step-title">Drag to Applications</span><span class="muted">Drag Everview onto the Applications folder.</span></li>
-    <li class="step"><span class="step-num">3</span><span class="step-title">Open Everview</span><span class="muted">macOS says it can't verify the app. Click <strong>Done</strong>.</span></li>
-    <li class="step"><span class="step-num">4</span><span class="step-title">Allow it once</span><span class="muted">Open System Settings › Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>, then enter your password.</span></li>
-    <li class="step"><span class="step-num">5</span><span class="step-title">Find the sun</span><span class="muted">It lives in your menu bar, top right.</span></li>
-  </ol>
-  <p class="steps-note small muted">Why the warning? Everview isn't signed with a paid Apple developer certificate yet, so macOS asks you to confirm it yourself. You only need to do this once.</p>
+  <div id="downloadOptions" class="download-options">
+    <div class="download-option" id="macOption">
+      <a id="macButton" class="button button-primary" href="#download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+        <span id="macLabel">Download for Mac</span>
+      </a>
+      <span id="macMeta" class="small muted"></span>
+    </div>
+    <div class="download-option" id="windowsOption">
+      <a id="windowsButton" class="button button-secondary" href="#download">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"></path><path d="M7 10l5 5 5-5"></path><path d="M5 20h14"></path></svg>
+        <span id="windowsLabel">Download for Windows</span>
+      </a>
+      <span id="windowsMeta" class="small muted"></span>
+    </div>
+  </div>
+
+  <div id="osSwitch" class="os-switch" role="tablist" aria-label="Install steps for" hidden>
+    <button type="button" role="tab" id="tabMac" aria-controls="stepsMac" aria-selected="true">Mac</button>
+    <button type="button" role="tab" id="tabWindows" aria-controls="stepsWindows" aria-selected="false" tabindex="-1">Windows</button>
+  </div>
+
+  <div id="stepsMac" class="steps-panel" role="tabpanel" aria-labelledby="tabMac">
+    <ol class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-title">Open the download</span><span class="muted">Double-click Everview.dmg.</span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-title">Drag to Applications</span><span class="muted">Drag Everview onto the Applications folder.</span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-title">Open Everview</span><span class="muted">macOS says it can't verify the app. Click <strong>Done</strong>.</span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-title">Allow it once</span><span class="muted">Open System Settings › Privacy &amp; Security, scroll down and click <strong>Open Anyway</strong>, then enter your password.</span></li>
+      <li class="step"><span class="step-num">5</span><span class="step-title">Find the sun</span><span class="muted">It lives in your menu bar, top right.</span></li>
+    </ol>
+    <p class="steps-note small muted">Why the warning? Everview isn't signed with a paid Apple developer certificate yet, so macOS asks you to confirm it yourself. You only need to do this once.</p>
+  </div>
+
+  <div id="stepsWindows" class="steps-panel" role="tabpanel" aria-labelledby="tabWindows" hidden>
+    <ol class="steps">
+      <li class="step"><span class="step-num">1</span><span class="step-title">Open the download</span><span class="muted">Double-click <span class="nowrap">Everview-Setup.exe</span>.</span></li>
+      <li class="step"><span class="step-num">2</span><span class="step-title">Allow it once</span><span class="muted">Windows says it protected your PC. Click <strong>More info</strong>, then <strong>Run anyway</strong>.</span></li>
+      <li class="step"><span class="step-num">3</span><span class="step-title">Install</span><span class="muted">Follow the setup. It installs just for you, no admin password needed.</span></li>
+      <li class="step"><span class="step-num">4</span><span class="step-title">Find the sun</span><span class="muted">It lives in the system tray by the clock. Click <strong>^</strong> if it's hidden.</span></li>
+    </ol>
+    <p class="steps-note small muted">Why the warning? Everview isn't signed with a paid code-signing certificate yet, so Windows asks you to confirm it yourself. You only need to do this once.</p>
+  </div>
   <a id="emailLink" class="small" href="#">On your phone? Email yourself the link</a>
 </section>
 
@@ -164,9 +192,17 @@
       <summary>Why does macOS say it can't verify Everview?</summary>
       <p>Apple only skips that warning for apps signed with a paid developer certificate, which Everview doesn't have yet. The app is safe to open: after the first warning, go to System Settings › Privacy &amp; Security and click Open Anyway. macOS remembers your choice.</p>
     </details>
+    <details data-windows hidden>
+      <summary>Does it work on Windows?</summary>
+      <p>Yes, on Windows 10 and 11. It works the same way, but lives in the system tray by the clock instead of the menu bar.</p>
+    </details>
+    <details data-windows hidden>
+      <summary>Why does Windows say it protected my PC?</summary>
+      <p>Windows SmartScreen warns about apps that aren't signed with a paid code-signing certificate, which Everview doesn't have yet. The app is safe to run: click More info, then Run anyway. You only need to do this once.</p>
+    </details>
     <details>
       <summary>What gets sent online?</summary>
-      <p>Only your description. It goes to Everview's own server, which asks Google's Gemini for a few search ideas and searches Unsplash for matching photos. Nothing else about you or your Mac is sent, and nothing is stored.</p>
+      <p>Only your description. It goes to Everview's own server, which asks Google's Gemini for a few search ideas and searches Unsplash for matching photos. Nothing else about you or your computer is sent, and nothing is stored.</p>
     </details>
     <details>
       <summary>Where are photos saved?</summary>

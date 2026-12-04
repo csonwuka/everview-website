@@ -7,8 +7,11 @@ window.EVERVIEW_CONFIG = {
   minMacOS: "14",
   sizeMB: "1.4",
 
-  // Windows version: shown as "coming soon" until a link is added here.
+  // Windows installer. Empty = "Coming soon for Windows", and the Windows steps and FAQ stay hidden.
+  // When v0.2.0 is released: "https://github.com/csonwuka/everview/releases/latest/download/Everview-Setup.exe"
   windowsURL: "",
+  windowsVersion: "",
+  windowsSizeMB: "",
 
   // "Buy a coffee": your tip page (Buy Me a Coffee, Ko-fi, Stripe link…). Empty = button disabled.
   coffeeURL: "",

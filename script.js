@@ -286,32 +286,65 @@
   if (!reduced) setTimeout(() => seqStep("desk"), 2000);
 
   // ---------- 5. Download (from config.js) ----------
-  const dl = $("downloadButton");
-  if (config.downloadURL) {
-    dl.href = config.downloadURL;
-    dl.setAttribute("download", "");
-  } else {
-    $("downloadLabel").textContent = "Coming soon for Mac";
-    dl.removeAttribute("href");
-    dl.setAttribute("aria-disabled", "true");
+  // A missing link shows "Coming soon" on that button. Windows extras (the steps tab and
+  // its FAQ answers) only appear once config.windowsURL is set.
+  function setupDownload(os, url, label, meta) {
+    const button = $(os + "Button");
+    if (url) {
+      button.href = url;
+      button.setAttribute("download", "");
+    } else {
+      $(os + "Label").textContent = "Coming soon for " + label;
+      button.removeAttribute("href");
+      button.setAttribute("aria-disabled", "true");
+    }
+    $(os + "Meta").textContent = url ? meta.filter(Boolean).join(" · ") : "";
   }
-  const meta = [];
-  if (config.version) meta.push("Version " + config.version);
-  if (config.minMacOS) meta.push("macOS " + config.minMacOS + " or later");
-  if (config.sizeMB) meta.push(config.sizeMB + " MB");
-  $("downloadMeta").textContent = meta.join(" · ");
+  setupDownload("mac", config.downloadURL, "Mac", [
+    config.version && "Version " + config.version,
+    config.minMacOS && "macOS " + config.minMacOS + " or later",
+    config.sizeMB && config.sizeMB + " MB"
+  ]);
+  setupDownload("windows", config.windowsURL, "Windows", [
+    config.windowsVersion && "Version " + config.windowsVersion,
+    "Windows 10 or 11",
+    config.windowsSizeMB && config.windowsSizeMB + " MB"
+  ]);
 
-  const win = $("windowsNote");
+  // Put the visitor's own system first (and make it the green button).
+  const platform = ((navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || navigator.userAgent || "").toLowerCase();
+  const onWindows = platform.indexOf("win") !== -1 && !!config.windowsURL;
+  if (onWindows) {
+    $("downloadOptions").prepend($("windowsOption"));
+    $("windowsButton").className = "button button-primary";
+    $("macButton").className = "button button-secondary";
+  }
+
+  // Mac | Windows switch for the install steps.
+  const tabs = { mac: $("tabMac"), windows: $("tabWindows") };
+  const panels = { mac: $("stepsMac"), windows: $("stepsWindows") };
+  function showSteps(os) {
+    Object.keys(tabs).forEach((key) => {
+      const on = key === os;
+      tabs[key].setAttribute("aria-selected", on ? "true" : "false");
+      tabs[key].tabIndex = on ? 0 : -1;
+      panels[key].hidden = !on;
+    });
+  }
   if (config.windowsURL) {
-    const a = document.createElement("a");
-    a.href = config.windowsURL;
-    a.textContent = "Download for Windows";
-    win.appendChild(a);
-  } else {
-    win.textContent = "Windows version coming soon.";
+    $("osSwitch").hidden = false;
+    document.querySelectorAll("[data-windows]").forEach((el) => { el.hidden = false; });
+    Object.keys(tabs).forEach((key) => tabs[key].addEventListener("click", () => showSteps(key)));
+    $("osSwitch").addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowLeft" && e.key !== "ArrowRight") return;
+      const next = tabs.mac.getAttribute("aria-selected") === "true" ? "windows" : "mac";
+      showSteps(next);
+      tabs[next].focus();
+    });
+    showSteps(onWindows ? "windows" : "mac");
   }
 
-  $("emailLink").href = "mailto:?subject=" + encodeURIComponent("Everview for Mac") +
+  $("emailLink").href = "mailto:?subject=" + encodeURIComponent("Everview") +
     "&body=" + encodeURIComponent(location.href.split("#")[0]);
 
   // ---------- 6. Coffee ----------
